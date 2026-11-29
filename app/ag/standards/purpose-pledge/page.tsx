@@ -1,5 +1,12 @@
 import Link from 'next/link';
 import { ArrowLeft, BadgeCheck, BarChart3, CircleDollarSign, ClipboardCheck, FileCheck2, HeartHandshake, Leaf, Network, Scale, ShieldCheck, Sprout, Target, Users } from 'lucide-react';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Purpose Pledge | Aridon Ag',
+  description: 'The Aridon Ag purpose pledge: what the system promises ranchers, in plain words.',
+};
+
 
 const commitments = [
   ['Purpose-led governance','Board commitments, accountable owners, milestones, approvals and decision records.',Target],

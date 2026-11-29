@@ -20,6 +20,13 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import PilotScenario from './PilotScenario';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Aridon Ag R&D Portfolio | Aridon Ag',
+  description: 'The Aridon Ag research and development portfolio: water generation, energy and ranch technology projects in development for farms and ranches.',
+};
+
 
 type Module = {
   number: string;

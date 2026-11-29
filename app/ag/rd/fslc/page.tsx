@@ -19,6 +19,13 @@ import {
   Waves,
   Wrench,
 } from 'lucide-react';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'FSLC Proposal | Aridon Ag',
+  description: 'The Aridon Ag FSLC proposal: research capacity for food security and ranch resilience, in one documented plan.',
+};
+
 
 const budget = [
   ['Manufacturing feasibility + 30% engineering', '$40,000', 'Reference climate, DFM/DFA, controls, instrumentation, risk register and prototype work breakdown.'],

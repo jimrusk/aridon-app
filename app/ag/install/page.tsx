@@ -1,5 +1,12 @@
 import Link from 'next/link';
 import InstallAridon from '../../components/InstallAridon';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Install Aridon Ag | Aridon Ag',
+  description: 'Install Aridon Ag on your phone or tablet and keep your ranch priorities, records and funding workflows in your pocket. The system is free.',
+};
+
 
 export default function AgInstall(){return <main style={{minHeight:'100vh',background:'#0a533e',color:'#fff',fontFamily:'Arial,sans-serif'}}><section style={{maxWidth:980,margin:'auto',padding:'34px 20px 80px'}}>
 <nav style={{display:'flex',justifyContent:'space-between',gap:12,alignItems:'center',flexWrap:'wrap'}}><Link href="/ag" style={{color:'#fff',textDecoration:'none',fontWeight:950}}>ARIDON AG</Link><Link href="/ag/app" style={{color:'#b9ee91',textDecoration:'none',fontWeight:900}}>Open Farm App</Link></nav>

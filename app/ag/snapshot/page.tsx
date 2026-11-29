@@ -241,7 +241,7 @@ export default function OperationSnapshotPage() {
         <div style={{ padding: 18, borderTop: '1px solid #dde4dc', display: 'grid', gap: 10 }}>
           <button type="button" onClick={downloadPdf} disabled={pdfLoading} style={{ border: 0, borderRadius: 12, padding: 14, background: '#356943', color: '#fff', fontWeight: 950, fontSize: 16 }}>{pdfLoading ? 'Building PDF…' : <><Download size={18} style={{ verticalAlign: 'middle', marginRight: 7 }} />Download My 1-Page PDF</>}</button>
           <a href="tel:+15053609529" style={{ borderRadius: 12, padding: 14, background: '#163d2a', color: '#fff', fontWeight: 950, fontSize: 16, textAlign: 'center', textDecoration: 'none' }}>Review This With Aridon — 505-360-9529</a>
-          <div style={{ textAlign: 'center', fontWeight: 850, color: '#356943' }}>Founding Ranch Plan: $149/month or $1,490/year</div>
+          <div style={{ textAlign: 'center', fontWeight: 850, color: '#356943' }}>Aridon Ag is free for ranchers. Always.</div>
           {saved && <div style={{ display: 'flex', gap: 7, justifyContent: 'center', alignItems: 'center', color: '#55705c', fontSize: 12 }}><CheckCircle2 size={15} /> Snapshot saved so Aridon can continue the conversation.</div>}
           <p style={{ margin: 0, color: '#6b746d', fontSize: 11, lineHeight: 1.45 }}>{report.disclaimer}</p>
         </div>

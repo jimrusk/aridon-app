@@ -14,6 +14,13 @@ import {
   Target,
   Users,
 } from 'lucide-react';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Aridon Ag Governance and Owner Data Control | Aridon Ag',
+  description: 'How Aridon Ag is governed: owner control of ranch data, approval before anything is shared, and a public record of decisions.',
+};
+
 
 const goals = [
   { name: 'Sustainable Sourcing', progress: 88, status: 'On track', detail: 'Supplier evidence and crop-source coverage' },

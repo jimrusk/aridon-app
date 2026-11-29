@@ -1,5 +1,12 @@
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, ClipboardList, Landmark, MessageSquareText, Search, ShieldCheck, Users } from 'lucide-react';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'My 3 Priorities: Your Ranch Home Screen | Aridon Ag',
+  description: 'My 3 Priorities is the Aridon Ag home screen for ranchers: the three owner-approved decisions most worth attention now. Free as part of Aridon Ag.',
+};
+
 
 const priorities = [
   { n:'1', title:'Review winter feed exposure', changed:'Feed and hay remain the largest controllable cost in this sample operation.', matters:'A small cost change compounds across the herd through winter.', decision:'Compare current feed plan with two lower-cost scenarios.', help:'Nutritionist or extension specialist', tag:'Margin' },
@@ -25,7 +32,7 @@ export default function AgApp() {
 
       <section style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(240px,1fr))', gap:12, marginTop:18 }}><article style={{ background:'#fff', border:'1px solid #d8e1d5', borderRadius:17, padding:19 }}><Landmark size={26} color="#356943"/><h3>Money & Funding</h3><p style={{ color:'#5a675f', lineHeight:1.5 }}>Eligibility → missing evidence → likely program/lender → owner approval → preparation → submission approval → status.</p><Link href="/ag/funding" style={{ color:'#356943', fontWeight:950, textDecoration:'none' }}>Open funding workflow →</Link></article><article style={{ background:'#fff', border:'1px solid #d8e1d5', borderRadius:17, padding:19 }}><ClipboardList size={26} color="#356943"/><h3>Paperwork Inbox</h3><p style={{ color:'#5a675f', lineHeight:1.5 }}>Keep invoices, receipts, records and program evidence together so each priority knows what proof is missing.</p></article><article style={{ background:'#fff', border:'1px solid #d8e1d5', borderRadius:17, padding:19 }}><ShieldCheck size={26} color="#356943"/><h3>Owner Approval</h3><p style={{ color:'#5a675f', lineHeight:1.5 }}>Matching, limited context, introductions, direct contact and follow-up are separate permissions beside the action, not buried in settings.</p></article></section>
 
-      <section style={{ marginTop:18, border:'1px solid #d8e1d5', background:'#e7ede2', borderRadius:18, padding:20 }}><strong>Founding learning cohort:</strong> $149/month or $1,490/year. First ten paying ranches validate four deep workflows: water, funding, equipment and agronomic decisions. Primary success measure: completed owner-approved actions, not registrations or raw match counts.</section>
+      <section style={{ marginTop:18, border:'1px solid #d8e1d5', background:'#e7ede2', borderRadius:18, padding:20 }}><strong>Free for ranchers:</strong> Aridon Ag is always free. No monthly fee and no per-head charge. Ranchers help shape four deep workflows: water, funding, equipment and agronomic decisions. Primary success measure: completed owner-approved actions, not registrations or raw match counts.</section>
     </section>
   </main>;
 }

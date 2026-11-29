@@ -1,5 +1,12 @@
 import Link from 'next/link';
 import { ArrowLeft, CheckCircle2, QrCode, ShieldCheck, Sprout, Store, Wheat } from 'lucide-react';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Farm-to-Consumer Trust and Provenance | Aridon Ag',
+  description: 'Farm-to-consumer trust for ranches: turn producer-approved records into a clear provenance and stewardship story customers can scan, without exposing private operating data. Free as part of Aridon Ag.',
+};
+
 
 const story = [
   ['Farm identity','Who grew it, where it came from and the people behind the operation.'],

@@ -84,7 +84,7 @@ export async function POST(request: NextRequest) {
 
     page.drawText('What to do next', { x: 40, y: 132, size: 11, font: bold, color: navy });
     page.drawText('Bring this page and your last 12 months of ranch records to a 20-minute Aridon review.', { x: 40, y: 117, size: 8.8, font: regular, color: black });
-    page.drawText('Founding Ranch Plan: $149/month or $1,490/year.', { x: 40, y: 102, size: 9, font: bold, color: green });
+    page.drawText('Aridon Ag is free for ranchers. Always.', { x: 40, y: 102, size: 9, font: bold, color: green });
 
     wrap(report.disclaimer, 112).slice(0, 3).forEach((line, index) => {
       page.drawText(line, { x: 40, y: 66 - index * 9, size: 6.8, font: regular, color: muted });

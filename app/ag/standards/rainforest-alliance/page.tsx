@@ -1,5 +1,12 @@
 import Link from 'next/link';
 import { ArrowLeft, BarChart3, ClipboardCheck, FileCheck2, Globe2, Leaf, MapPinned, Network, ShieldCheck, Sprout, Waves } from 'lucide-react';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Rainforest Alliance Alignment | Aridon Ag',
+  description: 'How Aridon Ag records align with Rainforest Alliance expectations for farm evidence and traceability.',
+};
+
 
 const workstreams = [
   ['Soil health & fertility','Track baseline conditions, regenerative practices, field observations, lab results and improvement trends.',Sprout],

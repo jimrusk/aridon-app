@@ -1,5 +1,12 @@
 import Link from 'next/link';
 import { ArrowRight, BadgeCheck, FileCheck2, Leaf, Network, ShieldCheck, Sprout, Target } from 'lucide-react';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Aridon Ag Standards | Aridon Ag',
+  description: 'The standards Aridon Ag works to: honest records, owner control of data, and evidence that lenders, buyers and verifiers can rely on.',
+};
+
 
 const frameworks = [
   {

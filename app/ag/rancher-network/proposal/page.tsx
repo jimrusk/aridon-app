@@ -16,6 +16,13 @@ import {
   Sprout,
   Users,
 } from 'lucide-react';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Rancher Network Proposal | Aridon Ag',
+  description: 'How the Aridon Ag Rancher Network proposal works: practical fit before introductions, with geography, season, operation scale and provider type weighed first.',
+};
+
 
 const pilot = [
   ['Week 0–2', 'Co-design', 'Map the current rancher-network workflow, regions, partner handoffs, grant obligations, data permissions and the minimum information field staff actually need.'],

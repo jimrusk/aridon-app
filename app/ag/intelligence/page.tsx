@@ -1,5 +1,12 @@
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Droplets, Leaf, Newspaper, PiggyBank, Radar, Tractor, Wheat } from 'lucide-react';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Farm Intelligence for Ranches | Aridon Ag',
+  description: 'Farm intelligence for ranches: agriculture news, technology, water, soil, seed, equipment and finance signals filtered to your operation, so news only reaches you when it changes what you do next. Free as part of Aridon Ag.',
+};
+
 
 const lanes = [
   {title:'Technology & AI', icon:Radar, detail:'Turn new tools, automation, sensors and AI into a practical fit check for your operation.'},

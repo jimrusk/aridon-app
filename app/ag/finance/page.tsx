@@ -3,8 +3,8 @@ import Link from 'next/link';
 import FinanceOS from '../../components/FinanceOS';
 
 export const metadata: Metadata = {
-  title: 'Aridon Ag Finance OS | Ranch and Farm Accounting Intelligence',
-  description: 'Books, tax preparation workflows, CFO planning and financial alerts for farms and ranches, including enterprise profitability and Schedule F-ready organization.',
+  title: 'Ranch Financial Management Software | Aridon Ag Finance OS',
+  description: 'Ranch financial management software for farms and ranches: books, tax preparation workflows, CFO planning, Schedule F-ready records, cost per head and lender-ready packages. Free as part of Aridon Ag.',
 };
 
 export default function AgFinancePage() {

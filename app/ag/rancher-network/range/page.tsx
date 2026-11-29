@@ -1,5 +1,12 @@
 import Link from 'next/link';
 import { ArrowRight, BadgeDollarSign, CheckCircle2, Database, Handshake, Leaf, Network, ShieldCheck, Users } from 'lucide-react';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Rancher Network Range of Help | Aridon Ag',
+  description: 'The range of help the Aridon Ag Rancher Network covers for ranches, from water and funding to equipment and agronomic decisions.',
+};
+
 
 const flow = [
   ['1. Rancher intake', 'Capture goals, constraints, geography, enterprise type, water / grazing needs, preferred communication and data-sharing permissions.'],
