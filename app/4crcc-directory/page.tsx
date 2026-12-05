@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { unstable_noStore as noStore } from 'next/cache';
 import { getPublicServerClient } from '../../lib/supabase';
+import ContactBusinessForm from './contact-business-form';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -44,7 +45,7 @@ export default async function FourCornersDirectory() {
           <h3 style={{ fontSize: 24, margin: '9px 0' }}>{member.company}</h3>
           <p style={{ color: '#56625C', lineHeight: 1.6, minHeight: 50 }}>{member.services || '4CRCC member business'}</p>
           <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap', margin: '12px 0' }}><span style={tag}>{member.stage}</span>{member.native_owned && <span style={tag}>Native-owned</span>}{member.contracting && <span style={tag}>Government contracting</span>}</div>
-          {website && <a href={website} target="_blank" rel="noreferrer" style={{ color: '#145344', fontWeight: 900 }}>Visit website →</a>}
+          <div style={{ display: 'flex', gap: 9, alignItems: 'center', flexWrap: 'wrap' }}>{website && <a href={website} target="_blank" rel="noreferrer" style={{ color: '#145344', fontWeight: 900 }}>Visit website →</a>}<ContactBusinessForm memberId={member.id} company={member.company} /></div>
         </article>; })}
       </div>
     </section>
