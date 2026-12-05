@@ -161,6 +161,15 @@
         font-size: 0.8rem; font-weight: 600; padding: 3px 9px; border-radius: 999px;
         background: var(--teal-soft); color: var(--ink);
       }
+      .contacts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .cbtn {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 40px; padding: 7px 13px; border: 1px solid var(--line);
+        border-radius: 8px; font-weight: 700; font-size: 0.88rem;
+        color: var(--teal); text-decoration: none; background: var(--bg);
+      }
+      .cbtn:hover { border-color: var(--teal); }
+      .contact-note { font-size: 0.82rem; color: var(--muted); margin: 8px 0 0; }
       ul.checklist { list-style: none; margin: 10px 0 0; padding: 0; }
       ul.checklist li { padding: 9px 0 9px 30px; position: relative; border-bottom: 1px solid var(--line); }
       ul.checklist li:last-child { border-bottom: none; }
@@ -401,13 +410,75 @@
         <h2 id="partners-h">Partner <span class="accent">Network</span></h2>
         <p class="section-intro">The programs your intake matches you to — already working across the four states.</p>
         <div class="partners">
-          <div class="partner">San Juan College &amp; Farmington SBDC <span>Enterprise Center incubation and confidential small-business advising in northwest New Mexico.</span></div>
-          <div class="partner">SCAPE, Southwest Colorado SBDC &amp; Region 9 <span>Accelerator support, advising, and regional economic development in southwest Colorado.</span></div>
-          <div class="partner">Fort Lewis College Center for Innovation <span>Innovation, entrepreneurship, and workforce development in Durango, Colorado.</span></div>
-          <div class="partner">Utah SBDC Blanding / Moab &amp; USU <span>Advising and training for businesses in southeast Utah.</span></div>
-          <div class="partner">Navajo DED, RBDOs &amp; Change Labs <span>Economic development and entrepreneurship support for Navajo and tribal enterprises.</span></div>
-          <div class="partner">Arizona Commerce Authority <span>Arizona state programs, incentives, and business resources.</span></div>
-          <div class="partner">APEX Accelerators <span>Government contracting readiness and certification support in all four states.</span></div>
+          <div class="partner">San Juan College Enterprise Center <span>Incubation, makerspace and light-manufacturing support in northwest New Mexico.</span>
+            <div class="contacts">
+              <a class="cbtn" href="tel:+15055663700">Call (505) 566-3700</a>
+              <a class="cbtn" href="mailto:enterprisecenter@sanjuancollege.edu">Email enterprisecenter@sanjuancollege.edu</a>
+              <a class="cbtn" href="https://www.sanjuancollege.edu/community/enterprise-center/" target="_blank" rel="noopener">Website</a>
+            </div>
+          </div>
+          <div class="partner">Farmington SBDC <span>Confidential small-business advising in northwest New Mexico.</span>
+            <div class="contacts">
+              <a class="cbtn" href="tel:+15055663528">Call (505) 566-3528</a>
+              <a class="cbtn" href="mailto:sbdc@sanjuancollege.edu">Email sbdc@sanjuancollege.edu</a>
+              <a class="cbtn" href="https://www.sanjuancollege.edu/community/small-business-development-center/" target="_blank" rel="noopener">Website</a>
+            </div>
+          </div>
+          <div class="partner">SCAPE <span>Accelerator support and investor readiness in southwest Colorado.</span>
+            <div class="contacts">
+              <a class="cbtn" href="tel:+19703170880">Call 970-317-0880</a>
+              <a class="cbtn" href="https://www.goscape.org/" target="_blank" rel="noopener">Website</a>
+            </div>
+          </div>
+          <div class="partner">Southwest Colorado SBDC &amp; Region 9 <span>Advising and regional economic development in southwest Colorado.</span>
+            <div class="contacts">
+              <a class="cbtn" href="tel:+19709035424">Call 970-903-5424</a>
+              <a class="cbtn" href="mailto:shepherd_m@fortlewis.edu">Email shepherd_m@fortlewis.edu</a>
+              <a class="cbtn" href="https://sbdc.colorado.gov/southwest" target="_blank" rel="noopener">Website</a>
+            </div>
+          </div>
+          <div class="partner">Fort Lewis College Center for Innovation <span>Innovation, entrepreneurship, and workforce development in Durango, Colorado.</span>
+            <div class="contacts">
+              <a class="cbtn" href="tel:+19709032289">Call (970) 903-2289</a>
+              <a class="cbtn" href="mailto:flcdowntown@fortlewis.edu">Email flcdowntown@fortlewis.edu</a>
+              <a class="cbtn" href="https://innovation.fortlewis.edu/" target="_blank" rel="noopener">Website</a>
+            </div>
+          </div>
+          <div class="partner">Utah SBDC Blanding / Moab &amp; USU <span>Advising and training for businesses in southeast Utah.</span>
+            <div class="contacts">
+              <a class="cbtn" href="tel:+14356135460">Call 435-613-5460</a>
+              <a class="cbtn" href="mailto:Roger.Koyle@usu.edu">Email Roger.Koyle@usu.edu</a>
+              <a class="cbtn" href="https://utahsbdc.org/" target="_blank" rel="noopener">Website</a>
+            </div>
+          </div>
+          <div class="partner">Navajo DED <span>Economic development support for Navajo and tribal enterprises.</span>
+            <div class="contacts">
+              <a class="cbtn" href="tel:+19288716544">Call (928) 871-6544</a>
+              <a class="cbtn" href="mailto:navajoeconomy@navajo-nsn.gov">Email navajoeconomy@navajo-nsn.gov</a>
+              <a class="cbtn" href="https://navajoeconomy.org/" target="_blank" rel="noopener">Website</a>
+            </div>
+          </div>
+          <div class="partner">Change Labs <span>Entrepreneurship and incubation support for Native-owned businesses.</span>
+            <div class="contacts">
+              <a class="cbtn" href="tel:+16027262228">Call (602) 726-2228</a>
+              <a class="cbtn" href="mailto:hello@nativestartup.org">Email hello@nativestartup.org</a>
+              <a class="cbtn" href="https://www.changelabs.org/" target="_blank" rel="noopener">Website</a>
+            </div>
+          </div>
+          <div class="partner">Arizona Commerce Authority <span>Arizona state programs, incentives, and business resources.</span>
+            <div class="contacts">
+              <a class="cbtn" href="tel:+16028451295">Call (602) 845-1295</a>
+              <a class="cbtn" href="https://www.azcommerce.com/" target="_blank" rel="noopener">Website</a>
+            </div>
+          </div>
+          <div class="partner">APEX Accelerators <span>Government contracting readiness and certification support in all four states.</span>
+            <div class="contacts">
+              <a class="cbtn" href="tel:+15052245965">Call 505-224-5965</a>
+              <a class="cbtn" href="mailto:nmapex@sfcc.edu">Email nmapex@sfcc.edu</a>
+              <a class="cbtn" href="https://www.apexaccelerators.us/" target="_blank" rel="noopener">Find your local APEX office</a>
+            </div>
+            <p class="contact-note">Phone and email reach the New Mexico APEX office.</p>
+          </div>
           <div class="partner">Local chambers, lenders and workforce partners <span>The community organizations that complete the handoff in every town in the region.</span></div>
         </div>
         <p class="note-box">The 4CRCC OS does not replace SBDCs, colleges, tribal programs, accelerators or lenders; it improves discovery, readiness, warm handoffs, implementation and follow-through.</p>
@@ -445,15 +516,26 @@
         };
 
         var PROGRAMS = [
-          { name: "San Juan College Enterprise Center", desc: "Incubation, makerspace or light-manufacturing support.", states: ["NM"], stages: ["idea", "startup"], needs: ["space"] },
-          { name: "Farmington SBDC", desc: "Confidential advising and capital preparation.", states: ["NM"], stages: ["idea", "startup", "operating", "established", "expanding"], needs: ["advising", "capital"] },
-          { name: "SCAPE", desc: "Accelerator and investor-readiness programs.", states: ["CO", "NM"], stages: ["startup", "operating"], needs: ["accelerator", "capital"] },
-          { name: "Southwest Colorado SBDC & Region 9", desc: "Advising and regional business support in southwest Colorado.", states: ["CO"], stages: ["idea", "startup", "operating", "established", "expanding"], needs: ["advising", "capital", "growth"] },
-          { name: "Fort Lewis College Center for Innovation", desc: "Innovation and workforce development.", states: ["CO"], stages: ["idea", "startup", "operating"], needs: ["workforce", "space", "growth"] },
-          { name: "Utah SBDC Blanding / Moab & USU", desc: "Advising and training in southeast Utah.", states: ["UT"], stages: ["idea", "startup", "operating", "established", "expanding"], needs: ["advising", "workforce", "capital"] },
-          { name: "Navajo DED, RBDOs & Change Labs", desc: "Economic development and entrepreneurship support for tribal enterprises.", states: ["NM", "AZ", "UT"], stages: ["idea", "startup", "operating", "established", "expanding"], needs: ["advising", "capital", "space", "growth"], tribal: true },
-          { name: "Arizona Commerce Authority", desc: "Arizona state programs and incentives.", states: ["AZ"], stages: ["startup", "operating", "established", "expanding"], needs: ["capital", "growth", "workforce"] },
-          { name: "APEX Accelerators", desc: "Government contracting readiness and certification.", states: ["NM", "CO", "UT", "AZ"], stages: ["operating", "established", "expanding", "startup"], needs: ["contracting"], govcon: true }
+          { name: "San Juan College Enterprise Center", desc: "Incubation, makerspace or light-manufacturing support.", states: ["NM"], stages: ["idea", "startup"], needs: ["space"],
+            phone: "(505) 566-3700", tel: "+15055663700", email: "enterprisecenter@sanjuancollege.edu", site: "https://www.sanjuancollege.edu/community/enterprise-center/" },
+          { name: "Farmington SBDC", desc: "Confidential advising and capital preparation.", states: ["NM"], stages: ["idea", "startup", "operating", "established", "expanding"], needs: ["advising", "capital"],
+            phone: "(505) 566-3528", tel: "+15055663528", email: "sbdc@sanjuancollege.edu", site: "https://www.sanjuancollege.edu/community/small-business-development-center/" },
+          { name: "SCAPE", desc: "Accelerator and investor-readiness programs.", states: ["CO", "NM"], stages: ["startup", "operating"], needs: ["accelerator", "capital"],
+            phone: "970-317-0880", tel: "+19703170880", email: null, site: "https://www.goscape.org/" },
+          { name: "Southwest Colorado SBDC & Region 9", desc: "Advising and regional business support in southwest Colorado.", states: ["CO"], stages: ["idea", "startup", "operating", "established", "expanding"], needs: ["advising", "capital", "growth"],
+            phone: "970-903-5424", tel: "+19709035424", email: "shepherd_m@fortlewis.edu", site: "https://sbdc.colorado.gov/southwest" },
+          { name: "Fort Lewis College Center for Innovation", desc: "Innovation and workforce development.", states: ["CO"], stages: ["idea", "startup", "operating"], needs: ["workforce", "space", "growth"],
+            phone: "(970) 903-2289", tel: "+19709032289", email: "flcdowntown@fortlewis.edu", site: "https://innovation.fortlewis.edu/" },
+          { name: "Utah SBDC Blanding / Moab & USU", desc: "Advising and training in southeast Utah.", states: ["UT"], stages: ["idea", "startup", "operating", "established", "expanding"], needs: ["advising", "workforce", "capital"],
+            phone: "435-613-5460", tel: "+14356135460", email: "Roger.Koyle@usu.edu", site: "https://utahsbdc.org/" },
+          { name: "Navajo DED", desc: "Economic development support for Navajo and tribal enterprises.", states: ["NM", "AZ", "UT"], stages: ["idea", "startup", "operating", "established", "expanding"], needs: ["advising", "capital", "space", "growth"], tribal: true,
+            phone: "(928) 871-6544", tel: "+19288716544", email: "navajoeconomy@navajo-nsn.gov", site: "https://navajoeconomy.org/" },
+          { name: "Change Labs", desc: "Entrepreneurship and incubation support for Native-owned businesses.", states: ["NM", "AZ", "UT"], stages: ["idea", "startup", "operating", "established", "expanding"], needs: ["advising", "capital", "space", "growth"], tribal: true,
+            phone: "(602) 726-2228", tel: "+16027262228", email: "hello@nativestartup.org", site: "https://www.changelabs.org/" },
+          { name: "Arizona Commerce Authority", desc: "Arizona state programs and incentives.", states: ["AZ"], stages: ["startup", "operating", "established", "expanding"], needs: ["capital", "growth", "workforce"],
+            phone: "(602) 845-1295", tel: "+16028451295", email: null, site: "https://www.azcommerce.com/" },
+          { name: "APEX Accelerators", desc: "Government contracting readiness and certification.", states: ["NM", "CO", "UT", "AZ"], stages: ["operating", "established", "expanding", "startup"], needs: ["contracting"], govcon: true,
+            phone: "505-224-5965", tel: "+15052245965", email: "nmapex@sfcc.edu", site: "https://www.apexaccelerators.us/", siteLabel: "Find your local APEX office", contactNote: "Phone and email reach the New Mexico APEX office." }
         ];
 
         var CHECKLISTS = {
@@ -601,6 +683,35 @@
               ul.appendChild(li);
             });
             card.appendChild(rank); card.appendChild(h); card.appendChild(d); card.appendChild(ul);
+
+            var contacts = document.createElement("div");
+            contacts.className = "contacts";
+            var callBtn = document.createElement("a");
+            callBtn.className = "cbtn";
+            callBtn.href = "tel:" + s.program.tel;
+            callBtn.textContent = "Call " + s.program.phone;
+            contacts.appendChild(callBtn);
+            if (s.program.email) {
+              var mailBtn = document.createElement("a");
+              mailBtn.className = "cbtn";
+              mailBtn.href = "mailto:" + s.program.email;
+              mailBtn.textContent = "Email " + s.program.email;
+              contacts.appendChild(mailBtn);
+            }
+            var siteBtn = document.createElement("a");
+            siteBtn.className = "cbtn";
+            siteBtn.href = s.program.site;
+            siteBtn.target = "_blank";
+            siteBtn.rel = "noopener";
+            siteBtn.textContent = s.program.siteLabel || "Website";
+            contacts.appendChild(siteBtn);
+            card.appendChild(contacts);
+            if (s.program.contactNote) {
+              var cnote = document.createElement("p");
+              cnote.className = "contact-note";
+              cnote.textContent = s.program.contactNote;
+              card.appendChild(cnote);
+            }
             list.appendChild(card);
           });
 
