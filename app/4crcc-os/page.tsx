@@ -55,7 +55,7 @@ export default function FourCornersBusinessOS() {
       const payload = {
         ...profile,
         category: '4crcc-member-intake',
-        productId: '4crcc-business-os',
+        productId: '',
         productInterest: matches.map((m) => m.name).join(', '),
         source: '4crcc-os',
         sourceUrl: typeof window !== 'undefined' ? window.location.href : '/4crcc-os',
