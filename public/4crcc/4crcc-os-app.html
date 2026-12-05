@@ -89,6 +89,35 @@
       @media (prefers-color-scheme: dark) { .btn-danger { color: #f0938a; border-color: #7a3a35; } }
       .btn-danger:hover { border-color: #b3372f; }
 
+      /* ---------- Top navigation ---------- */
+      .topnav {
+        display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px;
+      }
+      .topnav a {
+        display: inline-flex; align-items: center; min-height: 40px;
+        padding: 7px 13px; border: 1px solid #3d5a78; border-radius: 999px;
+        color: #eef4f8; text-decoration: none; font-weight: 700; font-size: 0.88rem;
+      }
+      .topnav a:hover { border-color: var(--teal-bright); color: #fff; }
+
+      /* ---------- Goal chooser ---------- */
+      .goals { display: grid; gap: 12px; grid-template-columns: 1fr; }
+      @media (min-width: 640px) { .goals { grid-template-columns: 1fr 1fr; } }
+      .goal-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px;
+      }
+      .goal-card h3 { font-size: 1.12rem; margin: 0 0 4px; }
+      .goal-card .goal-desc { margin: 0 0 14px; color: var(--muted); font-size: 0.94rem; }
+      .goal-org { padding: 12px 0 0; margin-top: 12px; border-top: 1px solid var(--line); }
+      .goal-org:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+      .goal-org-name { font-weight: 700; font-size: 0.95rem; margin: 0; }
+      .goal-note {
+        margin: 18px 0 0; padding: 14px 16px; border-radius: var(--radius);
+        background: var(--teal-soft); font-size: 0.96rem;
+      }
+      .goal-note a { font-weight: 700; }
+
       /* ---------- Sections ---------- */
       section { padding: 34px 0 6px; }
       h2 { font-size: 1.45rem; margin: 0 0 6px; letter-spacing: -0.01em; color: var(--ink); }
@@ -229,25 +258,89 @@
         <p class="lede">The 4CRCC Business OS connects members to the right programs, prepares them to qualify, helps them execute, and measures the result across New Mexico, Colorado, Utah and Arizona.</p>
         <div class="hero-actions">
           <button type="button" class="btn btn-teal" id="downloadTop">Download this app</button>
-          <a class="btn btn-ghost-light" href="#intake">Start your intake</a>
+          <a class="btn btn-ghost-light" href="#goals">What do you want to do?</a>
         </div>
+        <nav class="topnav" aria-label="App sections">
+          <a href="#goals">What do you want to do?</a>
+          <a href="#intake">Guided Regional Intake</a>
+          <a href="#command-center">Member Command Center</a>
+          <a href="#platform">Member Platform</a>
+          <a href="#membership">Membership</a>
+          <a href="#partners">Partner Network</a>
+        </nav>
         <p class="hero-note">This app works fully offline once downloaded. Your profile is saved only in this device's browser — and baked into the copy you download, so it opens with your information already filled in.</p>
       </div>
     </header>
 
     <main class="wrap">
-      <!-- Member Command Center -->
-      <section aria-labelledby="cc-h">
-        <h2 id="cc-h">Member <span class="accent">Command Center</span></h2>
-        <p class="section-intro">Six steps, one workspace. Start with your profile and the OS carries you through matching, readiness, referrals, and results.</p>
-        <ol class="steps">
-          <li><span class="step-num">1</span><p>Your business profile</p></li>
-          <li><span class="step-num">2</span><p>Matched programs and incentives</p></li>
-          <li><span class="step-num">3</span><p>Capital-readiness checklist</p></li>
-          <li><span class="step-num">4</span><p>Sales and operations workspace</p></li>
-          <li><span class="step-num">5</span><p>Partner referrals and status</p></li>
-          <li><span class="step-num">6</span><p>Measured business outcomes</p></li>
-        </ol>
+      <!-- What do you want to do? -->
+      <section id="goals" aria-labelledby="goals-h">
+        <h2 id="goals-h">What do you <span class="accent">want to do?</span></h2>
+        <p class="section-intro">Start with your goal. The organizations that do that work are right on each card — call, email, or visit them directly.</p>
+        <div class="goals">
+          <article class="goal-card">
+            <h3>Start a business</h3>
+            <p class="goal-desc">Form it, license it, and get your first footing.</p>
+            <div class="goal-org"><p class="goal-org-name">Farmington SBDC</p><div class="contacts"><a class="cbtn" href="tel:+15055663528">Call (505) 566-3528</a><a class="cbtn" href="mailto:sbdc@sanjuancollege.edu">Email sbdc@sanjuancollege.edu</a><a class="cbtn" href="https://www.sanjuancollege.edu/community/small-business-development-center/" target="_blank" rel="noopener">Website</a></div></div>
+            <div class="goal-org"><p class="goal-org-name">Southwest Colorado SBDC</p><div class="contacts"><a class="cbtn" href="tel:+19709035424">Call 970-903-5424</a><a class="cbtn" href="mailto:shepherd_m@fortlewis.edu">Email shepherd_m@fortlewis.edu</a><a class="cbtn" href="https://sbdc.colorado.gov/southwest" target="_blank" rel="noopener">Website</a></div></div>
+            <div class="goal-org"><p class="goal-org-name">Utah SBDC Blanding / Moab &amp; USU</p><div class="contacts"><a class="cbtn" href="tel:+14356135460">Call 435-613-5460</a><a class="cbtn" href="mailto:Roger.Koyle@usu.edu">Email Roger.Koyle@usu.edu</a><a class="cbtn" href="https://utahsbdc.org/" target="_blank" rel="noopener">Website</a></div></div>
+            <div class="goal-org"><p class="goal-org-name">San Juan College Enterprise Center</p><div class="contacts"><a class="cbtn" href="tel:+15055663700">Call (505) 566-3700</a><a class="cbtn" href="mailto:enterprisecenter@sanjuancollege.edu">Email enterprisecenter@sanjuancollege.edu</a><a class="cbtn" href="https://www.sanjuancollege.edu/community/enterprise-center/" target="_blank" rel="noopener">Website</a></div></div>
+          </article>
+
+          <article class="goal-card">
+            <h3>Get money for my business</h3>
+            <p class="goal-desc">Loans, grants, incentives, and getting capital-ready.</p>
+            <div class="goal-org"><p class="goal-org-name">Southwest Colorado SBDC &amp; Region 9</p><div class="contacts"><a class="cbtn" href="tel:+19709035424">Call 970-903-5424</a><a class="cbtn" href="mailto:shepherd_m@fortlewis.edu">Email shepherd_m@fortlewis.edu</a><a class="cbtn" href="https://sbdc.colorado.gov/southwest" target="_blank" rel="noopener">Website</a></div></div>
+            <div class="goal-org"><p class="goal-org-name">Farmington SBDC</p><div class="contacts"><a class="cbtn" href="tel:+15055663528">Call (505) 566-3528</a><a class="cbtn" href="mailto:sbdc@sanjuancollege.edu">Email sbdc@sanjuancollege.edu</a><a class="cbtn" href="https://www.sanjuancollege.edu/community/small-business-development-center/" target="_blank" rel="noopener">Website</a></div></div>
+            <div class="goal-org"><p class="goal-org-name">Arizona Commerce Authority</p><div class="contacts"><a class="cbtn" href="tel:+16028451295">Call (602) 845-1295</a><a class="cbtn" href="https://www.azcommerce.com/" target="_blank" rel="noopener">Website</a></div></div>
+            <div class="goal-org"><p class="goal-org-name">SCAPE</p><div class="contacts"><a class="cbtn" href="tel:+19703170880">Call 970-317-0880</a><a class="cbtn" href="https://www.goscape.org/" target="_blank" rel="noopener">Website</a></div></div>
+          </article>
+
+          <article class="goal-card">
+            <h3>Get advice or a mentor</h3>
+            <p class="goal-desc">Free, confidential advising from people who do this every day.</p>
+            <div class="goal-org"><p class="goal-org-name">Farmington SBDC</p><div class="contacts"><a class="cbtn" href="tel:+15055663528">Call (505) 566-3528</a><a class="cbtn" href="mailto:sbdc@sanjuancollege.edu">Email sbdc@sanjuancollege.edu</a><a class="cbtn" href="https://www.sanjuancollege.edu/community/small-business-development-center/" target="_blank" rel="noopener">Website</a></div></div>
+            <div class="goal-org"><p class="goal-org-name">Southwest Colorado SBDC &amp; Region 9</p><div class="contacts"><a class="cbtn" href="tel:+19709035424">Call 970-903-5424</a><a class="cbtn" href="mailto:shepherd_m@fortlewis.edu">Email shepherd_m@fortlewis.edu</a><a class="cbtn" href="https://sbdc.colorado.gov/southwest" target="_blank" rel="noopener">Website</a></div></div>
+            <div class="goal-org"><p class="goal-org-name">Utah SBDC Blanding / Moab &amp; USU</p><div class="contacts"><a class="cbtn" href="tel:+14356135460">Call 435-613-5460</a><a class="cbtn" href="mailto:Roger.Koyle@usu.edu">Email Roger.Koyle@usu.edu</a><a class="cbtn" href="https://utahsbdc.org/" target="_blank" rel="noopener">Website</a></div></div>
+          </article>
+
+          <article class="goal-card">
+            <h3>Find space or equipment</h3>
+            <p class="goal-desc">Incubation, makerspace, and light-manufacturing support.</p>
+            <div class="goal-org"><p class="goal-org-name">San Juan College Enterprise Center</p><div class="contacts"><a class="cbtn" href="tel:+15055663700">Call (505) 566-3700</a><a class="cbtn" href="mailto:enterprisecenter@sanjuancollege.edu">Email enterprisecenter@sanjuancollege.edu</a><a class="cbtn" href="https://www.sanjuancollege.edu/community/enterprise-center/" target="_blank" rel="noopener">Website</a></div></div>
+            <div class="goal-org"><p class="goal-org-name">Fort Lewis College Center for Innovation</p><div class="contacts"><a class="cbtn" href="tel:+19709032289">Call (970) 903-2289</a><a class="cbtn" href="mailto:flcdowntown@fortlewis.edu">Email flcdowntown@fortlewis.edu</a><a class="cbtn" href="https://innovation.fortlewis.edu/" target="_blank" rel="noopener">Website</a></div></div>
+            <div class="goal-org"><p class="goal-org-name">Change Labs</p><div class="contacts"><a class="cbtn" href="tel:+16027262228">Call (602) 726-2228</a><a class="cbtn" href="mailto:hello@nativestartup.org">Email hello@nativestartup.org</a><a class="cbtn" href="https://www.changelabs.org/" target="_blank" rel="noopener">Website</a></div></div>
+          </article>
+
+          <article class="goal-card">
+            <h3>Grow my company faster</h3>
+            <p class="goal-desc">Accelerator support, investor readiness, and selling online.</p>
+            <div class="goal-org"><p class="goal-org-name">SCAPE</p><div class="contacts"><a class="cbtn" href="tel:+19703170880">Call 970-317-0880</a><a class="cbtn" href="https://www.goscape.org/" target="_blank" rel="noopener">Website</a></div></div>
+            <div class="goal-org"><p class="goal-org-name">Fort Lewis College Center for Innovation</p><div class="contacts"><a class="cbtn" href="tel:+19709032289">Call (970) 903-2289</a><a class="cbtn" href="mailto:flcdowntown@fortlewis.edu">Email flcdowntown@fortlewis.edu</a><a class="cbtn" href="https://innovation.fortlewis.edu/" target="_blank" rel="noopener">Website</a></div></div>
+          </article>
+
+          <article class="goal-card">
+            <h3>Sell to the government</h3>
+            <p class="goal-desc">Contracting readiness, certification, and bid matching.</p>
+            <div class="goal-org"><p class="goal-org-name">APEX Accelerators</p><div class="contacts"><a class="cbtn" href="tel:+15052245965">Call 505-224-5965</a><a class="cbtn" href="mailto:nmapex@sfcc.edu">Email nmapex@sfcc.edu</a><a class="cbtn" href="https://www.apexaccelerators.us/" target="_blank" rel="noopener">Website</a></div><p class="contact-note">Phone and email reach the New Mexico APEX office.</p></div>
+          </article>
+
+          <article class="goal-card">
+            <h3>Native-owned business support</h3>
+            <p class="goal-desc">Programs built for tribal enterprises and Native founders.</p>
+            <div class="goal-org"><p class="goal-org-name">Navajo DED</p><div class="contacts"><a class="cbtn" href="tel:+19288716544">Call (928) 871-6544</a><a class="cbtn" href="mailto:navajoeconomy@navajo-nsn.gov">Email navajoeconomy@navajo-nsn.gov</a><a class="cbtn" href="https://navajoeconomy.org/" target="_blank" rel="noopener">Website</a></div></div>
+            <div class="goal-org"><p class="goal-org-name">Change Labs</p><div class="contacts"><a class="cbtn" href="tel:+16027262228">Call (602) 726-2228</a><a class="cbtn" href="mailto:hello@nativestartup.org">Email hello@nativestartup.org</a><a class="cbtn" href="https://www.changelabs.org/" target="_blank" rel="noopener">Website</a></div></div>
+          </article>
+
+          <article class="goal-card">
+            <h3>Hire and train workers</h3>
+            <p class="goal-desc">Training money, workforce programs, and student talent.</p>
+            <div class="goal-org"><p class="goal-org-name">Fort Lewis College Center for Innovation</p><div class="contacts"><a class="cbtn" href="tel:+19709032289">Call (970) 903-2289</a><a class="cbtn" href="mailto:flcdowntown@fortlewis.edu">Email flcdowntown@fortlewis.edu</a><a class="cbtn" href="https://innovation.fortlewis.edu/" target="_blank" rel="noopener">Website</a></div></div>
+            <div class="goal-org"><p class="goal-org-name">Arizona Commerce Authority</p><div class="contacts"><a class="cbtn" href="tel:+16028451295">Call (602) 845-1295</a><a class="cbtn" href="https://www.azcommerce.com/" target="_blank" rel="noopener">Website</a></div></div>
+            <div class="goal-org"><p class="goal-org-name">Farmington SBDC</p><div class="contacts"><a class="cbtn" href="tel:+15055663528">Call (505) 566-3528</a><a class="cbtn" href="mailto:sbdc@sanjuancollege.edu">Email sbdc@sanjuancollege.edu</a><a class="cbtn" href="https://www.sanjuancollege.edu/community/small-business-development-center/" target="_blank" rel="noopener">Website</a></div></div>
+          </article>
+        </div>
+        <p class="goal-note">Not sure which path is yours? Fill in the intake below and the app will match you. <a href="#intake">Go to the Guided Regional Intake →</a></p>
       </section>
 
       <!-- Guided Regional Intake -->
@@ -350,8 +443,22 @@
         <p class="note-box" id="referralNote" style="display:none;"></p>
       </section>
 
+      <!-- Member Command Center -->
+      <section id="command-center" aria-labelledby="cc-h">
+        <h2 id="cc-h">Member <span class="accent">Command Center</span></h2>
+        <p class="section-intro">Six steps, one workspace. Start with your profile and the OS carries you through matching, readiness, referrals, and results.</p>
+        <ol class="steps">
+          <li><span class="step-num">1</span><p>Your business profile</p></li>
+          <li><span class="step-num">2</span><p>Matched programs and incentives</p></li>
+          <li><span class="step-num">3</span><p>Capital-readiness checklist</p></li>
+          <li><span class="step-num">4</span><p>Sales and operations workspace</p></li>
+          <li><span class="step-num">5</span><p>Partner referrals and status</p></li>
+          <li><span class="step-num">6</span><p>Measured business outcomes</p></li>
+        </ol>
+      </section>
+
       <!-- Member Platform -->
-      <section aria-labelledby="platform-h">
+      <section id="platform" aria-labelledby="platform-h">
         <h2 id="platform-h">The Member <span class="accent">Platform</span></h2>
         <p class="section-intro">Nine connected modules that carry a member from first intake to measured outcome.</p>
         <div class="modules">
@@ -368,7 +475,7 @@
       </section>
 
       <!-- Membership -->
-      <section aria-labelledby="tiers-h">
+      <section id="membership" aria-labelledby="tiers-h">
         <h2 id="tiers-h">4CRCC <span class="accent">Membership</span></h2>
         <p class="section-intro">Membership for businesses at every stage, and for the chambers and partners who serve them.</p>
         <div class="tiers">
@@ -406,7 +513,7 @@
       </section>
 
       <!-- Partner Network -->
-      <section aria-labelledby="partners-h">
+      <section id="partners" aria-labelledby="partners-h">
         <h2 id="partners-h">Partner <span class="accent">Network</span></h2>
         <p class="section-intro">The programs your intake matches you to — already working across the four states.</p>
         <div class="partners">
