@@ -52,21 +52,13 @@ export default function FourCornersBusinessOS() {
     if (!consent) return setResult({ ok: false, message: 'Please approve saving the profile and preparing the selected referrals.' });
     setSaving(true); setResult(null);
     try {
-      const payload = {
-        ...profile,
-        category: '4crcc-member-intake',
-        productId: '',
-        productInterest: matches.map((m) => m.name).join(', '),
-        source: '4crcc-os',
-        sourceUrl: typeof window !== 'undefined' ? window.location.href : '/4crcc-os',
-        notes: JSON.stringify({ state, stage, nativeOwned, contracting, goal: profile.goal, zip: profile.zip, matchedPrograms: matches.map((m) => ({ name: m.name, nextAction: m.action })), consent: true, referralStatus: 'requested' }),
-      };
-      const response = await fetch('/api/store/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const payload = { ...profile, state, stage, nativeOwned, contracting, matchedPrograms: matches.map((m) => ({ name: m.name, nextAction: m.action })), consent: true };
+      const response = await fetch('/api/4crcc/intake', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       const data = await response.json();
       if (!response.ok) throw new Error(data?.error || 'Unable to save the member profile.');
-      const saved = { ...payload, leadId: data.leadId || '', savedAt: new Date().toISOString() };
+      const saved = { ...payload, memberId: data.memberId || '', savedAt: new Date().toISOString() };
       localStorage.setItem('4crcc-member-profile', JSON.stringify(saved));
-      setResult({ ok: true, id: data.leadId || '', message: `Profile saved. ${matches.length} partner referrals are ready for 4CRCC review and warm introduction.` });
+      setResult({ ok: true, id: data.memberId || '', message: `Profile saved. ${matches.length} partner referrals are ready for 4CRCC review and warm introduction.` });
     } catch (error) {
       setResult({ ok: false, message: error instanceof Error ? error.message : 'Unable to save the member profile.' });
     } finally { setSaving(false); }
