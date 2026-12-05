@@ -41,7 +41,36 @@ export default function FourCornersBusinessOS() {
   const [stage, setStage] = useState<Stage>('startup');
   const [nativeOwned, setNativeOwned] = useState(false);
   const [contracting, setContracting] = useState(false);
+  const [profile, setProfile] = useState({ name: '', email: '', phone: '', company: '', zip: '', goal: '' });
+  const [consent, setConsent] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [result, setResult] = useState<{ ok: boolean; message: string; id?: string } | null>(null);
   const matches = useMemo(() => programs.filter((program) => program.states.includes(state) && program.stages.includes(stage) && (!program.tags.includes('native') || nativeOwned) && (!program.tags.includes('contracting') || contracting)).slice(0, 6), [state, stage, nativeOwned, contracting]);
+
+  async function saveMember() {
+    if (!profile.name.trim() || !profile.email.trim()) return setResult({ ok: false, message: 'Name and email are required.' });
+    if (!consent) return setResult({ ok: false, message: 'Please approve saving the profile and preparing the selected referrals.' });
+    setSaving(true); setResult(null);
+    try {
+      const payload = {
+        ...profile,
+        category: '4crcc-member-intake',
+        productId: '4crcc-business-os',
+        productInterest: matches.map((m) => m.name).join(', '),
+        source: '4crcc-os',
+        sourceUrl: typeof window !== 'undefined' ? window.location.href : '/4crcc-os',
+        notes: JSON.stringify({ state, stage, nativeOwned, contracting, goal: profile.goal, zip: profile.zip, matchedPrograms: matches.map((m) => ({ name: m.name, nextAction: m.action })), consent: true, referralStatus: 'requested' }),
+      };
+      const response = await fetch('/api/store/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data?.error || 'Unable to save the member profile.');
+      const saved = { ...payload, leadId: data.leadId || '', savedAt: new Date().toISOString() };
+      localStorage.setItem('4crcc-member-profile', JSON.stringify(saved));
+      setResult({ ok: true, id: data.leadId || '', message: `Profile saved. ${matches.length} partner referrals are ready for 4CRCC review and warm introduction.` });
+    } catch (error) {
+      setResult({ ok: false, message: error instanceof Error ? error.message : 'Unable to save the member profile.' });
+    } finally { setSaving(false); }
+  }
 
   return (
     <main style={{ minHeight: '100vh', background: '#F5F0E6', color: '#15251F', fontFamily: 'Arial, sans-serif' }}>
@@ -57,7 +86,7 @@ export default function FourCornersBusinessOS() {
 
       <section id="intake" style={section}><div style={eyebrow}>GUIDED REGIONAL INTAKE</div><h2 style={title}>Tell us once. See the programs that fit.</h2><p style={lead}>This first-pass matcher demonstrates the member experience. A complete intake also captures location, ownership, industry, employees, revenue, financing needs and growth objectives—with member consent controlling every referral.</p>
         <div className="intake-grid" style={{ display: 'grid', gridTemplateColumns: '.78fr 1.22fr', gap: 18, marginTop: 25 }}>
-          <div style={panel}><Field label="Primary state"><select value={state} onChange={(e) => setState(e.target.value as StateCode)} style={input}><option value="NM">New Mexico</option><option value="CO">Colorado</option><option value="UT">Utah</option><option value="AZ">Arizona</option></select></Field><Field label="Business stage"><select value={stage} onChange={(e) => setStage(e.target.value as Stage)} style={input}><option value="idea">Idea</option><option value="startup">Startup</option><option value="growth">Growing business</option><option value="established">Established business</option></select></Field><Check checked={nativeOwned} onChange={setNativeOwned} label="Native-owned or tribal enterprise" /><Check checked={contracting} onChange={setContracting} label="Interested in government contracting" /><div style={{ marginTop: 18, padding: 14, borderRadius: 12, background: '#E5F2EC', color: '#28584A', lineHeight: 1.55, fontSize: 14 }}><strong>Privacy rule:</strong> No business record is sent to a partner until the member approves the referral.</div></div>
+          <div style={panel}><Field label="Your name"><input value={profile.name} onChange={(e) => setProfile({ ...profile, name: e.target.value })} style={input} placeholder="Member name" /></Field><Field label="Business email"><input type="email" value={profile.email} onChange={(e) => setProfile({ ...profile, email: e.target.value })} style={input} placeholder="you@business.com" /></Field><Field label="Business name"><input value={profile.company} onChange={(e) => setProfile({ ...profile, company: e.target.value })} style={input} placeholder="Company or startup" /></Field><div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}><Field label="Phone"><input value={profile.phone} onChange={(e) => setProfile({ ...profile, phone: e.target.value })} style={input} placeholder="Phone" /></Field><Field label="ZIP code"><input value={profile.zip} onChange={(e) => setProfile({ ...profile, zip: e.target.value })} style={input} placeholder="ZIP" /></Field></div><Field label="Primary state"><select value={state} onChange={(e) => setState(e.target.value as StateCode)} style={input}><option value="NM">New Mexico</option><option value="CO">Colorado</option><option value="UT">Utah</option><option value="AZ">Arizona</option></select></Field><Field label="Business stage"><select value={stage} onChange={(e) => setStage(e.target.value as Stage)} style={input}><option value="idea">Idea</option><option value="startup">Startup</option><option value="growth">Growing business</option><option value="established">Established business</option></select></Field><Field label="What do you need help with first?"><textarea value={profile.goal} onChange={(e) => setProfile({ ...profile, goal: e.target.value })} style={{ ...input, minHeight: 86, resize: 'vertical' }} placeholder="Funding, first customers, hiring, expansion, contracting..." /></Field><Check checked={nativeOwned} onChange={setNativeOwned} label="Native-owned or tribal enterprise" /><Check checked={contracting} onChange={setContracting} label="Interested in government contracting" /><Check checked={consent} onChange={setConsent} label="Save my member profile and prepare warm referrals to the matched programs" /><button onClick={saveMember} disabled={saving} style={{ ...primaryDark, border: 0, width: '100%', cursor: saving ? 'wait' : 'pointer', opacity: saving ? .65 : 1 }}>{saving ? 'Saving member profile…' : 'Save Profile & Request Referrals'}</button>{result && <div role="status" style={{ marginTop: 12, padding: 13, borderRadius: 10, background: result.ok ? '#E5F2EC' : '#FBE6E1', color: result.ok ? '#28584A' : '#8B2E22', lineHeight: 1.5, fontSize: 14 }}><strong>{result.ok ? 'Member dashboard created.' : 'Action needed.'}</strong><br />{result.message}{result.id && <><br /><span style={{ fontSize: 12 }}>Reference: {result.id}</span></>}</div>}<div style={{ marginTop: 18, padding: 14, borderRadius: 12, background: '#E5F2EC', color: '#28584A', lineHeight: 1.55, fontSize: 14 }}><strong>Privacy rule:</strong> The profile is stored for 4CRCC follow-through. Partner introductions remain permission-based and are tracked from request through outcome.</div></div>
           <div style={panel}><div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}><strong style={{ fontSize: 20 }}>Recommended pathway</strong><span style={pill}>{matches.length} matches</span></div><div style={{ display: 'grid', gap: 10, marginTop: 15 }}>{matches.map((m) => <article key={m.name} style={{ border: '1px solid #D8D1C4', borderRadius: 13, padding: 15, background: '#FFFEFB' }}><strong>{m.name}</strong><div style={{ color: '#5B655F', fontSize: 14, lineHeight: 1.5, marginTop: 5 }}>{m.action}</div><div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', marginTop: 9 }}>{m.tags.map((tag) => <span key={tag} style={tagStyle}>{tag}</span>)}</div></article>)}</div></div>
         </div>
       </section>
