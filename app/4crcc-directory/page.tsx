@@ -9,7 +9,8 @@ export const revalidate = 0;
 type Member = {
   id: string; company: string; state: string; zip: string; stage: string;
   website: string | null; services: string | null; native_owned: boolean;
-  contracting: boolean; created_at: string;
+  contracting: boolean; public_email: string | null; public_phone: string | null;
+  public_address: string | null; member_type: string; created_at: string;
 };
 
 function safeWebsite(value: string | null) {
@@ -44,6 +45,7 @@ export default async function FourCornersDirectory() {
           <div style={{ color: '#A34D26', fontSize: 12, fontWeight: 900 }}>{member.state}{member.zip ? ` · ${member.zip}` : ''}</div>
           <h3 style={{ fontSize: 24, margin: '9px 0' }}>{member.company}</h3>
           <p style={{ color: '#56625C', lineHeight: 1.6, minHeight: 50 }}>{member.services || '4CRCC member business'}</p>
+          {(member.public_address || member.public_phone || member.public_email) && <div style={{ color: '#46534D', fontSize: 13, lineHeight: 1.7, marginBottom: 10 }}>{member.public_address && <div>{member.public_address}</div>}{member.public_phone && <div><a href={`tel:${member.public_phone}`} style={{ color: '#145344', fontWeight: 800 }}>{member.public_phone}</a></div>}{member.public_email && <div><a href={`mailto:${member.public_email}`} style={{ color: '#145344', fontWeight: 800 }}>{member.public_email}</a></div>}</div>}
           <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap', margin: '12px 0' }}><span style={tag}>{member.stage}</span>{member.native_owned && <span style={tag}>Native-owned</span>}{member.contracting && <span style={tag}>Government contracting</span>}</div>
           <div style={{ display: 'flex', gap: 9, alignItems: 'center', flexWrap: 'wrap' }}>{website && <a href={website} target="_blank" rel="noreferrer" style={{ color: '#145344', fontWeight: 900 }}>Visit website →</a>}<ContactBusinessForm memberId={member.id} company={member.company} /></div>
         </article>; })}
