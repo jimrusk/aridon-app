@@ -1,0 +1,97 @@
+'use client';
+
+import Link from 'next/link';
+import { useMemo, useState } from 'react';
+
+type StateCode = 'NM' | 'CO' | 'UT' | 'AZ';
+type Stage = 'idea' | 'startup' | 'growth' | 'established';
+
+const programs = [
+  { name: 'San Juan College Enterprise Center', states: ['NM'], stages: ['idea', 'startup', 'growth'], tags: ['incubator', 'prototype'], action: 'Request incubation, makerspace or light-manufacturing support' },
+  { name: 'Farmington SBDC', states: ['NM'], stages: ['idea', 'startup', 'growth', 'established'], tags: ['advising', 'capital'], action: 'Prepare a permission-based warm referral for confidential advising' },
+  { name: 'New Mexico EDD', states: ['NM'], stages: ['growth', 'established'], tags: ['capital', 'workforce'], action: 'Screen for JTIP, LEDA, SSBCI and collateral assistance' },
+  { name: 'SCAPE', states: ['CO', 'NM'], stages: ['startup', 'growth'], tags: ['accelerator', 'capital'], action: 'Assess accelerator and investor-readiness fit' },
+  { name: 'Southwest Colorado SBDC', states: ['CO'], stages: ['idea', 'startup', 'growth', 'established'], tags: ['advising', 'capital'], action: 'Prepare a Colorado SBDC referral packet' },
+  { name: 'Region 9 EDD', states: ['CO'], stages: ['startup', 'growth', 'established'], tags: ['capital', 'incentives'], action: 'Screen for business loans and Enterprise Zone incentives' },
+  { name: 'Fort Lewis College Center for Innovation', states: ['CO'], stages: ['idea', 'startup', 'growth'], tags: ['innovation', 'workforce'], action: 'Match with innovation, AI, workforce and student resources' },
+  { name: 'Utah SBDC Blanding / Moab', states: ['UT'], stages: ['idea', 'startup', 'growth', 'established'], tags: ['advising', 'capital'], action: 'Build a Utah SBDC consultation brief' },
+  { name: 'USU Extension Business Programs', states: ['UT'], stages: ['startup', 'growth', 'established'], tags: ['ecommerce', 'agriculture'], action: 'Match with e-commerce, food, farm or manufacturing programs' },
+  { name: 'Arizona Commerce Authority', states: ['AZ'], stages: ['idea', 'startup', 'growth', 'established'], tags: ['training', 'capital'], action: 'Match with Academy, Boot Camp, SSBCI or Business One Stop' },
+  { name: 'Navajo DED / NSBCI', states: ['NM', 'CO', 'UT', 'AZ'], stages: ['startup', 'growth', 'established'], tags: ['native', 'capital'], action: 'Check Navajo eligibility and prepare an RBDO / NSBCI referral' },
+  { name: 'Change Labs', states: ['NM', 'CO', 'UT', 'AZ'], stages: ['idea', 'startup', 'growth'], tags: ['native', 'accelerator'], action: 'Connect eligible Native founders with culturally grounded support' },
+  { name: 'APEX Accelerators', states: ['NM', 'CO', 'UT', 'AZ'], stages: ['startup', 'growth', 'established'], tags: ['contracting'], action: 'Start government-contracting readiness and certification review' },
+];
+
+const modules = [
+  ['Regional Intake', 'One member profile routes each business by state, tribal eligibility, industry, stage and goal.'],
+  ['Funding Match', 'Loans, grants, incentives, workforce reimbursements and capital-readiness tasks in one queue.'],
+  ['Startup 4 Corners', 'Idea validation through formation, first customer, incubation, financing and graduation.'],
+  ['Business Growth Center', 'Operational diagnostics, sales systems, workforce, automation, expansion and succession.'],
+  ['Member Operations', 'CRM, estimates, proposals, invoices, follow-up, marketing, inventory, SOPs and employee onboarding.'],
+  ['Contracting Center', 'Federal, state, municipal and tribal bid matching, readiness, certification and deadline tracking.'],
+  ['Member Marketplace', 'Buy Four Corners directory with local, Native-owned, veteran-owned and women-owned filters.'],
+  ['Warm Referrals', 'Member-authorized handoffs to partner programs with status, next step and outcome tracking.'],
+  ['Regional Outcomes', 'Jobs, capital, contracts, revenue, startups, retention and completed referrals—not vanity metrics.'],
+];
+
+const startupSteps = ['Validate the need', 'Form and license', 'Test the market', 'Build the financial model', 'Prototype or MVP', 'Win the first customer', 'Enter incubation', 'Prepare for capital', 'Graduate to growth'];
+
+export default function FourCornersBusinessOS() {
+  const [state, setState] = useState<StateCode>('NM');
+  const [stage, setStage] = useState<Stage>('startup');
+  const [nativeOwned, setNativeOwned] = useState(false);
+  const [contracting, setContracting] = useState(false);
+  const matches = useMemo(() => programs.filter((program) => program.states.includes(state) && program.stages.includes(stage) && (!program.tags.includes('native') || nativeOwned) && (!program.tags.includes('contracting') || contracting)).slice(0, 6), [state, stage, nativeOwned, contracting]);
+
+  return (
+    <main style={{ minHeight: '100vh', background: '#F5F0E6', color: '#15251F', fontFamily: 'Arial, sans-serif' }}>
+      <section style={{ background: 'linear-gradient(135deg,#082D28 0%,#145344 62%,#A85B2D 140%)', color: '#fff' }}>
+        <div style={{ maxWidth: 1200, margin: 'auto', padding: '24px 20px 72px' }}>
+          <nav style={nav}><strong style={{ letterSpacing: 1 }}>4CRCC · BUSINESS OS</strong><div style={navLinks}><a href="#intake" style={navLink}>Find My Programs</a><a href="#platform" style={navLink}>Platform</a><a href="#startup" style={navLink}>Startup 4 Corners</a><Link href="/customer/login" style={navLink}>Member Sign In</Link></div></nav>
+          <div className="hero-grid" style={{ display: 'grid', gridTemplateColumns: '1.25fr .75fr', gap: 34, paddingTop: 68, alignItems: 'center' }}>
+            <div><div style={eyebrowLight}>POWERED BY ARIDON BUSINESS OS</div><h1 style={{ fontSize: 'clamp(46px,7.5vw,82px)', lineHeight: .94, letterSpacing: -3, margin: '16px 0 22px' }}>One front door for business across the Four Corners.</h1><p style={{ fontSize: 20, lineHeight: 1.65, color: '#D9EEE6', maxWidth: 780 }}>The 4CRCC Business OS connects members to the right programs, prepares them to qualify, helps them execute, and measures the result across New Mexico, Colorado, Utah and Arizona.</p><div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 27 }}><a href="#intake" style={primaryLight}>Find My Best Next Step</a><a href="#platform" style={outlineLight}>Explore the Member OS</a></div></div>
+            <div style={{ background: 'rgba(5,30,26,.72)', border: '1px solid #4D8273', borderRadius: 22, padding: 22 }}><div style={eyebrowLight}>MEMBER COMMAND CENTER</div>{['Your business profile', 'Matched programs and incentives', 'Capital-readiness checklist', 'Sales and operations workspace', 'Partner referrals and status', 'Measured business outcomes'].map((x, i) => <div key={x} style={{ display: 'flex', gap: 10, padding: '11px 0', borderTop: i ? '1px solid #315B51' : 0 }}><span style={number}>{i + 1}</span><span>{x}</span></div>)}</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="intake" style={section}><div style={eyebrow}>GUIDED REGIONAL INTAKE</div><h2 style={title}>Tell us once. See the programs that fit.</h2><p style={lead}>This first-pass matcher demonstrates the member experience. A complete intake also captures location, ownership, industry, employees, revenue, financing needs and growth objectives—with member consent controlling every referral.</p>
+        <div className="intake-grid" style={{ display: 'grid', gridTemplateColumns: '.78fr 1.22fr', gap: 18, marginTop: 25 }}>
+          <div style={panel}><Field label="Primary state"><select value={state} onChange={(e) => setState(e.target.value as StateCode)} style={input}><option value="NM">New Mexico</option><option value="CO">Colorado</option><option value="UT">Utah</option><option value="AZ">Arizona</option></select></Field><Field label="Business stage"><select value={stage} onChange={(e) => setStage(e.target.value as Stage)} style={input}><option value="idea">Idea</option><option value="startup">Startup</option><option value="growth">Growing business</option><option value="established">Established business</option></select></Field><Check checked={nativeOwned} onChange={setNativeOwned} label="Native-owned or tribal enterprise" /><Check checked={contracting} onChange={setContracting} label="Interested in government contracting" /><div style={{ marginTop: 18, padding: 14, borderRadius: 12, background: '#E5F2EC', color: '#28584A', lineHeight: 1.55, fontSize: 14 }}><strong>Privacy rule:</strong> No business record is sent to a partner until the member approves the referral.</div></div>
+          <div style={panel}><div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}><strong style={{ fontSize: 20 }}>Recommended pathway</strong><span style={pill}>{matches.length} matches</span></div><div style={{ display: 'grid', gap: 10, marginTop: 15 }}>{matches.map((m) => <article key={m.name} style={{ border: '1px solid #D8D1C4', borderRadius: 13, padding: 15, background: '#FFFEFB' }}><strong>{m.name}</strong><div style={{ color: '#5B655F', fontSize: 14, lineHeight: 1.5, marginTop: 5 }}>{m.action}</div><div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', marginTop: 9 }}>{m.tags.map((tag) => <span key={tag} style={tagStyle}>{tag}</span>)}</div></article>)}</div></div>
+        </div>
+      </section>
+
+      <section id="platform" style={{ background: '#102F29', color: '#fff', padding: '76px 20px' }}><div style={{ maxWidth: 1180, margin: 'auto' }}><div style={eyebrowLight}>THE MEMBER PLATFORM</div><h2 style={{ ...title, color: '#fff' }}>Advice becomes execution. Referrals become outcomes.</h2><div style={cardGrid}>{modules.map(([name, text], i) => <article key={name} style={{ background: i === 0 ? '#D66E36' : '#173F36', border: '1px solid #37665A', borderRadius: 17, padding: 19 }}><div style={{ fontSize: 12, fontWeight: 900, color: i === 0 ? '#FFF3E9' : '#85D6BA' }}>{String(i + 1).padStart(2, '0')}</div><h3 style={{ fontSize: 21, margin: '9px 0 7px' }}>{name}</h3><p style={{ lineHeight: 1.6, color: i === 0 ? '#FFF8F1' : '#C8E0D8', margin: 0 }}>{text}</p></article>)}</div></div></section>
+
+      <section id="startup" style={section}><div className="two-col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28 }}><div><div style={eyebrow}>STARTUP 4 CORNERS</div><h2 style={title}>A clear path from idea to operating company.</h2><p style={lead}>Founders move through measurable gates and enter the Business Growth Center when the company is ready—while partner organizations provide the specialized advising, capital and incubation they already do best.</p></div><div style={{ display: 'grid', gap: 7 }}>{startupSteps.map((step, i) => <div key={step} style={{ display: 'flex', gap: 12, alignItems: 'center', background: '#fff', border: '1px solid #D7D0C4', borderRadius: 12, padding: '11px 13px' }}><span style={{ ...number, background: i < 3 ? '#D66E36' : '#173F36', color: '#fff' }}>{i + 1}</span><strong>{step}</strong></div>)}</div></div></section>
+
+      <section style={{ background: '#DDEBE4', padding: '72px 20px' }}><div style={{ maxWidth: 1180, margin: 'auto' }}><div style={eyebrow}>PARTNER NETWORK</div><h2 style={title}>One coordinated regional system. Existing experts stay in their lane.</h2><p style={lead}>The 4CRCC OS does not replace SBDCs, colleges, tribal programs, accelerators or lenders. It improves discovery, readiness, warm handoffs, implementation and follow-through.</p><div style={{ ...cardGrid, marginTop: 24 }}>{['San Juan College & Farmington SBDC', 'SCAPE, Southwest Colorado SBDC & Region 9', 'Fort Lewis College Center for Innovation', 'Utah SBDC Blanding / Moab & USU', 'Navajo DED, RBDOs & Change Labs', 'Arizona Commerce Authority', 'APEX Accelerators', 'Local chambers, lenders and workforce partners'].map((p) => <div key={p} style={{ background: '#fff', border: '1px solid #BFD2C9', borderRadius: 14, padding: 16, fontWeight: 800 }}>{p}</div>)}</div></div></section>
+
+      <section style={{ background: '#D66E36', color: '#fff', padding: '64px 20px', textAlign: 'center' }}><div style={{ maxWidth: 900, margin: 'auto' }}><div style={{ fontSize: 12, fontWeight: 900, letterSpacing: 1 }}>FOUR STATES · TRIBAL NATIONS · ONE BUSINESS REGION</div><h2 style={{ fontSize: 'clamp(36px,5vw,58px)', lineHeight: 1, margin: '12px 0 16px' }}>Every member gets the right next step—and help completing it.</h2><a href="#intake" style={primaryDark}>Start the Regional Intake</a></div></section>
+      <footer style={{ padding: 28, textAlign: 'center', fontSize: 13, color: '#65706B' }}>4CRCC Business OS · Powered by Aridon · <Link href="/business-os" style={{ color: 'inherit', fontWeight: 800 }}>Aridon Executive OS</Link></footer>
+      <style>{`@media(max-width:820px){.hero-grid,.intake-grid,.two-col{grid-template-columns:1fr !important}.hero-grid h1{letter-spacing:-2px !important}}`}</style>
+    </main>
+  );
+}
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) { return <label style={{ display: 'grid', gap: 7, marginBottom: 15 }}><span style={{ fontSize: 13, fontWeight: 850 }}>{label}</span>{children}</label>; }
+function Check({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) { return <label style={{ display: 'flex', gap: 9, alignItems: 'center', margin: '12px 0', fontSize: 14 }}><input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} style={{ width: 18, height: 18 }} />{label}</label>; }
+
+const nav = { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 15, flexWrap: 'wrap' as const };
+const navLinks = { display: 'flex', gap: 8, flexWrap: 'wrap' as const };
+const navLink = { color: '#E8F4EF', textDecoration: 'none', border: '1px solid #4F8174', borderRadius: 999, padding: '9px 12px', fontSize: 13, fontWeight: 800 };
+const eyebrow = { color: '#A34D26', fontWeight: 900, fontSize: 12, letterSpacing: 1 };
+const eyebrowLight = { color: '#9FE3CA', fontWeight: 900, fontSize: 12, letterSpacing: 1 };
+const title = { fontSize: 'clamp(35px,5vw,55px)', lineHeight: 1.02, letterSpacing: -1.5, margin: '10px 0 14px' };
+const lead = { maxWidth: 860, color: '#56625C', fontSize: 17, lineHeight: 1.65 };
+const section = { maxWidth: 1180, margin: 'auto', padding: '76px 20px' };
+const panel = { background: '#fff', border: '1px solid #D5CEC1', borderRadius: 18, padding: 20, boxShadow: '0 10px 30px rgba(27,46,39,.06)' };
+const input = { width: '100%', fontSize: 16, border: '1px solid #AAAFA9', borderRadius: 10, padding: '12px 13px', background: '#fff', color: '#15251F' };
+const pill = { background: '#E3F2EB', color: '#27604D', borderRadius: 999, padding: '6px 9px', fontWeight: 850, fontSize: 12 };
+const tagStyle = { background: '#F0ECE3', borderRadius: 999, padding: '5px 8px', color: '#655F55', fontSize: 11, fontWeight: 800 };
+const cardGrid = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(235px,1fr))', gap: 11, marginTop: 25 };
+const number = { width: 27, height: 27, borderRadius: 999, background: '#9FE3CA', color: '#12382D', display: 'grid', placeItems: 'center', flex: '0 0 auto', fontSize: 12, fontWeight: 900 };
+const primaryLight = { background: '#F7B267', color: '#2B180A', padding: '14px 18px', borderRadius: 11, textDecoration: 'none', fontWeight: 900 };
+const outlineLight = { border: '1px solid #75A99A', color: '#fff', padding: '13px 17px', borderRadius: 11, textDecoration: 'none', fontWeight: 850 };
+const primaryDark = { display: 'inline-block', marginTop: 14, background: '#102F29', color: '#fff', padding: '14px 19px', borderRadius: 11, textDecoration: 'none', fontWeight: 900 };
