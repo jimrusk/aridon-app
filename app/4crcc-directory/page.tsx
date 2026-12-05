@@ -1,7 +1,9 @@
 import Link from 'next/link';
+import { unstable_noStore as noStore } from 'next/cache';
 import { getPublicServerClient } from '../../lib/supabase';
 
 export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 type Member = {
   id: string; company: string; state: string; zip: string; stage: string;
@@ -18,6 +20,7 @@ function safeWebsite(value: string | null) {
 }
 
 export default async function FourCornersDirectory() {
+  noStore();
   const db = getPublicServerClient();
   const { data, error } = await db.rpc('list_public_4crcc_members');
   const members = (error ? [] : data || []) as Member[];
