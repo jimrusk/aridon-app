@@ -29,7 +29,6 @@ const voiceHints: Record<string, string[]> = {
   Oracle: ['Samantha', 'Ava', 'female'],
   Ethos: ['Daniel', 'Alex', 'male'],
   Ledger: ['Daniel', 'Alex', 'male'],
-  Eva: ['Moira', 'Fiona', 'Samantha', 'Ava', 'female'],
 };
 
 const voiceSettings: Record<string, { rate: number; pitch: number }> = {
@@ -40,7 +39,6 @@ const voiceSettings: Record<string, { rate: number; pitch: number }> = {
   Oracle: { rate: 0.98, pitch: 1.02 },
   Ethos: { rate: 0.9, pitch: 0.9 },
   Ledger: { rate: 0.94, pitch: 0.9 },
-  Eva: { rate: 0.98, pitch: 1.08 },
 };
 
 function introFor(executive: Executive) {
@@ -68,6 +66,8 @@ export default function TalkingAvatarsPage() {
   const [input, setInput] = useState('');
   const [reply, setReply] = useState('');
   const historyRef = useRef<ChatMessage[]>([]);
+  const evaSpeechRef = useRef<{ abort: AbortController; audio?: HTMLAudioElement; url?: string } | null>(null);
+  const [evaVoiceError, setEvaVoiceError] = useState('');
   const [busy, setBusy] = useState(false);
   const [voiceEnabled, setVoiceEnabled] = useState(true);
   const [handsFree, setHandsFree] = useState(false);
@@ -98,8 +98,9 @@ export default function TalkingAvatarsPage() {
 
     return () => {
       handsFreeRef.current = false;
-      if (didManagerRef.current?.interrupt) void didManagerRef.current.interrupt().catch(() => undefined);
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      releaseEvaSpeech();
+      try { void didManagerRef.current?.interrupt?.({ type: 'manual' }); } catch {}
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel();
       try { recognitionRef.current?.abort?.(); } catch {}
       try { recognitionRef.current?.stop(); } catch {}
       if (restartTimerRef.current) window.clearTimeout(restartTimerRef.current);
@@ -150,7 +151,22 @@ export default function TalkingAvatarsPage() {
     setListening(false);
   }
 
+  function releaseEvaSpeech() {
+    const speech = evaSpeechRef.current;
+    if (!speech) return;
+    evaSpeechRef.current = null;
+    speech.abort.abort();
+    if (speech.audio) {
+      speech.audio.onended = speech.audio.onerror = speech.audio.ontimeupdate = null;
+      speech.audio.pause();
+      speech.audio.removeAttribute('src');
+      speech.audio.load();
+    }
+    if (speech.url) URL.revokeObjectURL(speech.url);
+  }
+
   function stopSpeaking() {
+    releaseEvaSpeech();
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel();
     speakingRef.current = false;
     try { bargeInRef.current?.abort?.(); } catch {}
@@ -197,19 +213,71 @@ export default function TalkingAvatarsPage() {
     try { recognition.start(); } catch { bargeInRef.current = null; }
   }
 
+  async function speakEva(text: string) {
+    const speech: NonNullable<typeof evaSpeechRef.current> = { abort: new AbortController() };
+    evaSpeechRef.current = speech;
+    speakingRef.current = true;
+    setSpeakingName('Eva');
+    const finish = (failed = false) => {
+      if (evaSpeechRef.current !== speech) return;
+      stopSpeaking();
+      if (failed) setEvaVoiceError('Eva’s audio couldn’t play. You can still read her reply or try again.');
+      resumeHandsFree(350);
+    };
+
+    const timeout = window.setTimeout(() => speech.abort.abort(), 20_000);
+    try {
+      const response = await fetch('/api/voice', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ executive: 'Eva', text: text.slice(0, 3800) }),
+        signal: speech.abort.signal,
+      });
+      if (!response.ok || !response.headers.get('Content-Type')?.startsWith('audio/')) {
+        throw new Error('Eva’s voice service did not return audio.');
+      }
+      const blob = await response.blob();
+      if (evaSpeechRef.current !== speech) return;
+      speech.url = URL.createObjectURL(blob);
+      const audio = new Audio(speech.url);
+      speech.audio = audio;
+      audio.ontimeupdate = () => setSpeechBeat((beat) => beat + 1);
+      audio.onended = () => finish();
+      audio.onerror = () => finish(true);
+      await audio.play();
+      if (evaSpeechRef.current === speech) listenForStopWhileSpeaking();
+    } catch {
+      finish(true);
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
+
   async function speak(executive: Executive, text: string) {
-    if (!voiceEnabled || !speechSupported || !text.trim()) {
+    setEvaVoiceError('');
+    const isEva = executive.name === 'Eva';
+    if (!voiceEnabled || (!isEva && !speechSupported) || !text.trim()) {
       resumeHandsFree();
       return;
     }
 
     stopListening();
+    if (isEva || evaSpeechRef.current) stopSpeaking();
     if (didReady && didManagerRef.current?.speak) {
       speakingRef.current = true;
       setSpeakingName(executive.name);
       listenForStopWhileSpeaking();
       try {
-        await didManagerRef.current.speak({ type: 'text', input: text.trim().slice(0, 3800), sentiment: 'friendly' });
+        await didManagerRef.current.speak({
+          type: 'text',
+          input: text.trim().slice(0, 3800),
+          sentiment: 'friendly',
+          // Lip sync uses D-ID's voice provider rather than browser or OpenAI audio.
+          ...(isEva ? { provider: { type: 'microsoft', voice_id: 'en-US-JennyNeural' } } : {}),
+        });
+      } catch (error) {
+        if (!isEva) throw error;
+        setEvaVoiceError('Eva’s live avatar voice couldn’t play. Try again.');
       } finally {
         speakingRef.current = false;
         try { bargeInRef.current?.abort?.(); } catch {}
@@ -219,8 +287,11 @@ export default function TalkingAvatarsPage() {
       }
       return;
     }
+    if (isEva) {
+      await speakEva(text.trim());
+      return;
+    }
     if (!speechSupported) { resumeHandsFree(); return; }
-    window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     const voices = window.speechSynthesis.getVoices();
     const voice = findVoice(executive.name, voices);
@@ -447,7 +518,8 @@ export default function TalkingAvatarsPage() {
             <div className="avatar-reply" aria-live="polite">
               {reply || `Tap “Hear ${selected.name}” for an introduction, dictate one question, or turn on Hands-Free.`}
             </div>
-            {!speechSupported && <div className="avatar-browser-note">This browser does not expose speech synthesis. Written answers will still work.</div>}
+            {selected.name === 'Eva' && evaVoiceError && <div className="avatar-browser-note" role="status">{evaVoiceError}</div>}
+            {selected.name !== 'Eva' && !speechSupported && <div className="avatar-browser-note">This browser does not expose speech synthesis. Written answers will still work.</div>}
             {!recognitionSupported && <div className="avatar-browser-note">This browser does not expose speech recognition. Spoken answers still work, but voice input needs a supported browser.</div>}
             <div className="avatar-sync-note">Portrait motion is synchronized to browser speech events. The restored code does not claim phoneme-level mouth reshaping from a static photo.</div>
           </div>

@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server';
 import OpenAI from 'openai';
+import { EVA_VOICE } from '../../../lib/evaVoice';
 
 export const runtime = 'nodejs';
 
@@ -8,7 +9,7 @@ const NO_STORE_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
 };
 
-type TtsVoice = 'alloy' | 'ash' | 'ballad' | 'coral' | 'echo' | 'fable' | 'onyx' | 'nova' | 'sage' | 'shimmer' | 'verse';
+type TtsVoice = 'alloy' | 'ash' | 'ballad' | 'coral' | 'echo' | typeof EVA_VOICE | 'onyx' | 'nova' | 'sage' | 'shimmer' | 'verse';
 
 type VoiceProfile = {
   voice: TtsVoice;
@@ -27,7 +28,7 @@ const EXECUTIVE_VOICES: Record<string, VoiceProfile> = {
   'Sierra Bennett': { voice: 'nova', speed: 0.98 },
   'Maya Torres': { voice: 'ballad', speed: 0.95 },
   'Claire Morgan': { voice: 'alloy', speed: 0.96 },
-  Eva: { voice: 'fable', speed: 1.0 },
+  Eva: { voice: EVA_VOICE, speed: 1.0 },
   'Contrarian Curriculum Tutor': { voice: 'shimmer', speed: 0.98 },
   'Maria Curriculum Tutor': { voice: 'nova', speed: 1.0 },
   'Future Skills Guide': { voice: 'coral', speed: 0.98 },
@@ -70,7 +71,11 @@ export async function POST(req: NextRequest) {
 
     const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
     const speech = await client.audio.speech.create({
-      model: process.env.OPENAI_TTS_MODEL || 'gpt-4o-mini-tts',
+      // Marin is not supported by the older tts-1 family. Leave the
+      // configured model untouched for every other executive.
+      model: executive === 'Eva'
+        ? 'gpt-4o-mini-tts-2025-12-15'
+        : process.env.OPENAI_TTS_MODEL || 'gpt-4o-mini-tts',
       voice: profile.voice,
       input: text,
       response_format: 'mp3',
