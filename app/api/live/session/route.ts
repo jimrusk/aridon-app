@@ -1,6 +1,7 @@
 import { createHash } from 'crypto';
 import { NextRequest } from 'next/server';
 import { authenticatedCustomer } from '../../../../lib/customerAuth';
+import { EVA_VOICE } from '../../../../lib/evaVoice';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -98,6 +99,7 @@ export async function POST(request: NextRequest) {
 
     const session = {
       model: 'gpt-live-1',
+      audio: { output: { voice: EVA_VOICE } },
       instructions:
         `You are Eva, Aridon's autonomous AI Command Advisor and Chief of Staff. Speak warmly, naturally, decisively, and concisely. ` +
         `Act like an executive who already knows the business, not a tentative assistant. Default to making the reasonable business decision and moving safe, reversible work forward without asking clarifying questions. ` +
